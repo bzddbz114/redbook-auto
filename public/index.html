@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redbook 生成器</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brandRow">
+          <div class="brand">Redbook 生成器</div>
+          <div class="hint">Ctrl / ⌘ + Enter 生成</div>
+        </div>
+        <div class="sub">输入提示词，生成小红书图文（文案 + 海报图片）</div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <div class="cardTitle">提示词</div>
+          <textarea id="prompt" class="textarea" placeholder="例如：帮我写一篇关于‘低成本提升专注力’的小红书图文，语气轻松，适合上班族"></textarea>
+
+          <div class="suggestions" id="suggestions">
+            <button class="chip" data-prompt="帮我写一篇小红书图文：主题《低成本提升专注力》，适合上班族。语气轻松但有干货，给 5 个可执行的小技巧，最后引导收藏+评论关键词。">低成本提升专注力</button>
+            <button class="chip" data-prompt="写一篇适合女生看的小红书图文，主题是《一个人也能过得很好的 6 个迹象》，风格温柔有力量，适合做成长类内容。">一个人也能过得很好</button>
+            <button class="chip" data-prompt="写一篇小红书图文：主题《新手如何开始做自媒体》，要求结构清晰、建议具体、适合副业入门人群。">新手做自媒体</button>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <div class="label">额外标签（逗号分隔）</div>
+              <input id="tags" class="input" placeholder="效率工具, 自律, 学习方法" />
+            </div>
+            <div class="field">
+              <div class="label">海报角标</div>
+              <input id="brand" class="input" value="RED BOOK" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="btnGenerate" class="btn primary">生成内容</button>
+            <button id="btnFillDemo" class="btn">填入示例</button>
+          </div>
+          <div id="status" class="status"></div>
+
+          <div class="recent">
+            <div class="labelRow">
+              <div class="label">最近生成</div>
+              <button id="clearHistory" class="btn mini">清空</button>
+            </div>
+            <div id="historyEmpty" class="empty compact">还没有历史记录。</div>
+            <div id="historyList" class="historyList hidden"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cardTitle">生成结果</div>
+          <div id="resultEmpty" class="empty">
+            还没有生成内容。点击“生成内容”开始。
+          </div>
+          <div id="result" class="result hidden">
+            <div class="meta">
+              <div class="pills">
+                <div class="pill" id="rid"></div>
+                <div class="pill" id="model"></div>
+                <div class="pill" id="summary"></div>
+              </div>
+              <div class="metaActions">
+                <button id="copyAll" class="btn mini">复制全部</button>
+                <a id="openDir" class="link" target="_blank" rel="noreferrer">打开 content.json</a>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="labelRow">
+                <div class="label">标题</div>
+                <button id="copyTitle" class="btn mini">复制</button>
+              </div>
+              <div class="mono" id="title"></div>
+            </div>
+
+            <div class="block">
+              <div class="labelRow">
+                <div class="label">正文</div>
+                <button id="copyBody" class="btn mini">复制</button>
+              </div>
+              <pre class="pre" id="body"></pre>
+            </div>
+
+            <div class="block">
+              <div class="label">标签</div>
+              <div class="tags" id="tagsView"></div>
+            </div>
+
+            <div class="block">
+              <div class="label">海报图片</div>
+              <div id="imgs" class="imgs"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>本页面仅用于本地测试生成效果，不会连接或发布到小红书账号。</span>
+      </footer>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

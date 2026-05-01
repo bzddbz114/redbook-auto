@@ -1,0 +1,17 @@
+node_modules/
+
+out/
+out-web/
+.user-data/
+
+.env
+.env.*
+
+.DS_Store
+Thumbs.db
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
